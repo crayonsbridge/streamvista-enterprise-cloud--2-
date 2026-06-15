@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.github
+coverage
+tmp
+cache
+.vscode
+.idea
+*.log
+.env
+.env*
+*.zip
+*.tar
+*.tar.gz
