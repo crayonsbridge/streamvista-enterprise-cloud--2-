@@ -15,6 +15,8 @@ import { router as subscriptionRoutes } from './server/routes/subscription.route
 import { router as billingRoutes } from './server/routes/billing.routes';
 import { router as vaultRoutes } from './server/routes/vault.routes';
 import { router as storageAnalyticsRoutes } from './server/routes/storage-analytics.routes';
+import { router as deploymentRoutes } from './server/routes/deployment.routes';
+import { router as hostingRoutes } from './server/routes/hosting.routes';
 import { processWebhook } from './server/services/webhook.service';
 import { checkGracePeriods } from './server/services/subscription.service';
 import { enforceSubscription } from './server/middleware/subscription.middleware';
@@ -46,6 +48,8 @@ app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/billing', billingRoutes);
 app.use('/api/vault', enforceSubscription, vaultRoutes);
 app.use('/api/storage', enforceSubscription, storageAnalyticsRoutes);
+app.use('/api/deployments', enforceSubscription, deploymentRoutes);
+app.use('/api/hosting', enforceSubscription, hostingRoutes);
 
 // Razorpay Webhook
 app.post('/api/webhooks/razorpay', express.json(), async (req, res) => {
